@@ -33,7 +33,7 @@ def compare_geometric_and_exponential_distributions(rate: float, t_max: float, d
 
     fig = plt.figure()
     ax = fig.gca()
-    ax.stairs(F_geom, np.concat(([0.0], k * dt)), baseline=None, label=f"Geometric Distribution ($\Delta t$ = {dt}, p = {p:2f})")
+    ax.stairs(F_geom, np.concat(([0.0], k * dt)), baseline=None, label=f"Geometric Distribution ($\Delta{{}}t$ = {dt}, p = {p:2f})")
     ax.plot(t, F_exp, label=f"Exponential Distribution ($\lambda$ = {rate})")
     ax.set_title("Comparison of CDFs")
     ax.set_xlabel("t")
