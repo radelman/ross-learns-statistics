@@ -17,16 +17,13 @@ def main() -> None:
 
     y = a * x + b
 
-    y_mu = a * x_mu + b
-    y_sigma = np.sqrt((a ** 2) * (x_sigma ** 2))
-
     bins = np.linspace(-20.0, 20.0, 40)
     z = np.linspace(-20.0, 20.0, 1000)
 
     fig = plt.figure()
     ax = fig.gca()
     ax.hist(x, bins=bins, density=True, label=f"X, Histogram of {num_samples} Samples")
-    ax.plot(z, sp.stats.norm.pdf(z, loc=x_mu, scale=x_sigma), label=f"X, Analytical")
+    ax.plot(z, sp.stats.norm.pdf(z, loc=x_mu, scale=x_sigma), label="X, Analytical")
     ax.set_title("X")
     ax.set_xlabel("x")
     ax.set_ylabel("P(X = x)")
@@ -35,7 +32,7 @@ def main() -> None:
     fig = plt.figure()
     ax = fig.gca()
     ax.hist(y, bins=bins, density=True, label=f"Y, Histogram of {num_samples} Samples")
-    ax.plot(z, sp.stats.norm.pdf(z, loc=y_mu, scale=y_sigma), label=f"Y, Analytical")
+    ax.plot(z, (1.0 / a) * sp.stats.norm.pdf((z - b) / a, loc=x_mu, scale=x_sigma), label="Y, Analytical")
     ax.set_title(f"Y = {a} * X {"+" if b >= 0.0 else "-"} {np.abs(b)}")
     ax.set_xlabel("y")
     ax.set_ylabel("P(Y = y)")
