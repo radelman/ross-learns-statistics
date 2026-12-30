@@ -27,7 +27,7 @@ def main() -> None:
     ax = fig.gca()
     ax.hist(x, bins=bins, density=True, label=f"X, Histogram of {num_samples} Samples")
     ax.plot(z, sp.stats.norm.pdf(z), label="X, Analytical")
-    ax.set_title("X")
+    ax.set_title("X ~ N(0, 1)")
     ax.set_xlabel("x")
     ax.set_ylabel("P(X = x)")
     ax.legend(loc="upper right")
